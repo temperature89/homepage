@@ -287,8 +287,8 @@ main h1 {
 
 .content-section {
 	display: grid;
-	grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.4fr);
-	gap: 4rem;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
 	padding: 5rem 4rem;
 	border-bottom: 1px solid #282a28;
 	scroll-margin-top: 7rem;
@@ -367,6 +367,26 @@ main h2 {
 	background: linear-gradient(140deg, rgba(194, 209, 143, 0.055), transparent 60%);
 }
 
+.work-image {
+	overflow: hidden;
+	margin: -1.4rem -1.5rem 1.1rem;
+	border-bottom: 1px solid #373933;
+	background: #151714;
+}
+
+.work-image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.project-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
 .work-topline {
 	display: flex;
 	justify-content: space-between;
@@ -392,13 +412,37 @@ main h2 {
 	font-weight: 500;
 }
 
-.work-arrow {
+.project-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.work-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
 	color: #c2d18f;
-	font-size: 1.25rem;
+	font-size: 0.72rem;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+a.work-link:hover,
+a.work-link:focus-visible {
+	color: #e0e9c2;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.work-link.is-placeholder {
+	color: #797b72;
 }
 
 .tag-list {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 0.5rem;
 }
 
@@ -409,6 +453,46 @@ main h2 {
 	color: #b7b7ad;
 	font-family: "DM Mono", monospace;
 	font-size: 0.61rem;
+}
+
+.more-projects {
+	margin-top: 1rem;
+	border-top: 1px solid #373933;
+}
+
+.more-projects summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.9rem 0;
+	color: #aaa99f;
+	cursor: pointer;
+	font-size: 0.78rem;
+	list-style: none;
+}
+
+.more-projects summary::-webkit-details-marker {
+	display: none;
+}
+
+.more-projects summary::after {
+	color: #c2d18f;
+	content: "+";
+	font-family: "DM Mono", monospace;
+	font-size: 1rem;
+}
+
+.more-projects[open] summary::after {
+	content: "−";
+}
+
+.more-projects summary:hover,
+.more-projects summary:focus-visible {
+	color: #c2d18f;
+}
+
+.more-projects .project-list {
+	padding-top: 0.4rem;
 }
 
 .empty-state {
@@ -538,8 +622,6 @@ main h2 {
 	}
 
 	.content-section {
-		grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1.3fr);
-		gap: 2rem;
 		padding: 4rem 1.5rem;
 	}
 }
@@ -578,9 +660,12 @@ main h2 {
 	}
 
 	.content-section {
-		grid-template-columns: 1fr;
 		gap: 1.4rem;
 		padding: 3rem 0;
+	}
+
+	.project-list {
+		grid-template-columns: 1fr;
 	}
 
 	.section-body {

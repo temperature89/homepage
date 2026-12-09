@@ -21,3 +21,5 @@ npm run build
 - `src/layouts/Layout.astro` — 共通ヘッダー、ページ内ナビゲーション、フッター
 - `src/styles/global.css` — サイト全体のスタイル
 - `public/images/profile.png` — プロフィール画像
+
+作品の追加・編集は `src/pages/index.astro` の `featuredProjects` と `moreProjects` を変更してください。GitHubのリポジトリURLは各作品の `url`、画像は `public/images/projects/` に置いて `image` に `/images/projects/ファイル名.png` の形式で設定できます。画像の代替テキストは `imageAlt` に設定してください。最初の4件は2列で表示され、5件目以降は「もっと見る」から展開できます。

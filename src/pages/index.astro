@@ -1,5 +1,65 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const featuredProjects = [
+	{
+		category: 'WEB / 2026',
+		name: 'Personal Portfolio',
+		description: 'プロフィールや制作の記録をまとめるためのポートフォリオサイトです。',
+		image: 'images/works/portfolio_icon.png',
+		imageAlt: 'ポートフォリオのアイコン画像',
+		tags: ['Astro', 'HTML', 'CSS'],
+		url: 'https://github.com/temperature89/homepage',
+	},
+	{
+		category: 'CLI / 2026',
+		name: 'music-score-editor',
+		description: 'pdf楽譜に特化したpdf編集CLIです。',
+		image: 'images/works/music-score-editor_icon.jpeg',
+		imageAlt: 'music-score-editorのアイコン画像',
+		tags: ['python'],
+		url: 'https://github.com/temperature89/music-score-editer',
+	},
+	{
+		category: 'GAME AI / 2026',
+		name: 'Reversi-AI',
+		description: '大学のjavaの講義で作成したリバーシAIアプリです。',
+		image: 'images/works/Reversi-AI_icon.png',
+		imageAlt: 'Reversi-AIのアイコン画像',
+		tags: ['java'],
+		url: 'https://github.com/temperature89/Reversi-AI',
+	},
+	{
+		category: 'LANG / 2025',
+		name: 'japanese-programming-lang',
+		description: '教育用日本語プログラミング言語のコンパイラと、pythonへの変換器です。',
+		image: 'images/works/japaneze-programming-lang_icon.png',
+		imageAlt: 'japaneze-programming-langのアイコン画像',
+		tags: ['python'],
+		url: 'https://github.com/temperature89/japaneze-programming-lang',
+	},
+];
+
+const moreProjects = [
+	{
+		category: 'APP / 2026',
+		name: 'Grapher-java',
+		description: '大学のjavaの講義で作成した、図形描画アプリです。',
+		image: 'images/works/Grapher-java_icon.png',
+		imageAlt: 'Grapher-javaのアイコン画像',
+		tags: ['java'],
+		url: 'https://github.com/temperature89/Grapher-java',
+	},
+	{
+		category: 'APP / 2025',
+		name: 'Grapher',
+		description: '大学のpythonの講義で作成した、図形描画アプリです。実用性はありません。',
+		image: 'images/works/Grapher_icon.png',
+		imageAlt: 'Grapherのアイコン画像',
+		tags: ['python'],
+		url: 'https://github.com/temperature89/Grapher',
+	},
+];
 ---
 
 <Layout
@@ -36,18 +96,79 @@ import Layout from '../layouts/Layout.astro';
 			<h2 id="works-title">作ったもの</h2>
 		</div>
 		<div class="section-body">
-			<article class="work-card">
-				<div class="work-topline"><span>WEB / 2026</span><span>01</span></div>
-				<div class="work-content">
-					<div>
-						<h3>Personal Portfolio</h3>
-						<p class="muted">プロフィールや制作の記録をまとめるためのポートフォリオサイト。</p>
-					</div>
-					<span class="work-arrow" aria-hidden="true">↗</span>
+			<div class="project-list">
+				{featuredProjects.map((project, index) => (
+					<article class="work-card">
+						{project.image && (
+							<div class="work-image">
+								<img
+									src={project.image}
+									alt={project.imageAlt || `${project.name}の画像`}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						)}
+						<div class="work-topline"><span>{project.category}</span><span>{String(index + 1).padStart(2, '0')}</span></div>
+						<div class="work-content">
+							<div>
+								<h3>{project.name}</h3>
+								<p class="muted">{project.description}</p>
+							</div>
+						</div>
+						<div class="project-footer">
+							<div class="tag-list">
+								{project.tags.map((tag) => <span>{tag}</span>)}
+							</div>
+							{project.url ? (
+								<a class="work-link" href={project.url} target="_blank" rel="noopener noreferrer">
+									GitHubで見る <span aria-hidden="true">↗</span>
+								</a>
+							) : (
+								<span class="work-link is-placeholder">GitHub URLを設定</span>
+							)}
+						</div>
+					</article>
+				))}
+			</div>
+			<details class="more-projects">
+				<summary>もっと見る（{moreProjects.length}）</summary>
+				<div class="project-list">
+					{moreProjects.map((project, index) => (
+						<article class="work-card">
+							{project.image && (
+								<div class="work-image">
+									<img
+										src={project.image}
+										alt={project.imageAlt || `${project.name}の画像`}
+										loading="lazy"
+										decoding="async"
+									/>
+								</div>
+							)}
+							<div class="work-topline"><span>{project.category}</span><span>{String(featuredProjects.length + index + 1).padStart(2, '0')}</span></div>
+							<div class="work-content">
+								<div>
+									<h3>{project.name}</h3>
+									<p class="muted">{project.description}</p>
+								</div>
+							</div>
+							<div class="project-footer">
+								<div class="tag-list">
+									{project.tags.map((tag) => <span>{tag}</span>)}
+								</div>
+								{project.url ? (
+									<a class="work-link" href={project.url} target="_blank" rel="noopener noreferrer">
+										GitHubで見る <span aria-hidden="true">↗</span>
+									</a>
+								) : (
+									<span class="work-link is-placeholder">GitHub URLを設定</span>
+								)}
+							</div>
+						</article>
+					))}
 				</div>
-				<div class="tag-list"><span>Astro</span><span>HTML</span><span>CSS</span></div>
-			</article>
-			<p class="subtle-note">新しい制作物を公開したら、ここに追加します。</p>
+			</details>
 		</div>
 	</section>
 
