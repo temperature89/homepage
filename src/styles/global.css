@@ -203,6 +203,18 @@ main h1 {
 	color: #c2d18f;
 }
 
+.profile-meta {
+	list-style: none;
+	padding-left: 0;
+	margin: 0;
+	margin-bottom: 10px;
+}
+
+.profile-meta span {
+	color: #8c8e84;
+	margin-right: 10px;
+}
+
 .portrait-wrap {
 	position: relative;
 	width: 100%;
@@ -214,9 +226,10 @@ main h1 {
 	position: relative;
 	z-index: 1;
 	overflow: hidden;
-	aspect-ratio: 0.86;
+	aspect-ratio: 1;
+	border-radius: 100%;
+	padding: 15%;
 	border: 1px solid #41433b;
-	background: #191b18;
 }
 
 .portrait-frame::after {

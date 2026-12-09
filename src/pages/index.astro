@@ -3,67 +3,37 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-	title="temperature89 | Portfolio"
-	description="情報系学部で学ぶ temperature89 のプロフィール、制作物、競技プログラミング、スキルを紹介します。"
+	title="Akira Fukui| Portfolio"
+	description="情報系学部で学ぶ Akira Fukuiのプロフィール、制作物、競技プログラミング、スキルを紹介します。"
 >
 	<section class="hero" id="top" aria-labelledby="hero-title">
 		<div class="hero-copy">
 			<p class="eyebrow"><span></span> STUDENT / DEVELOPER</p>
-			<h1 id="hero-title">temperature89<span class="accent"></span></h1>
+			<h1 id="hero-title">Akira Fukui</h1>
+			<ul class="profile-meta">
+				<li><span>Univ</span> Hosei Univ.</li>
+				<li><span>Dept</span> CIS - IS / B2</li>
+				<li><span>Club</span> With Heart - T.Sax</li>
+			</ul>
 			<p class="hero-description">
-			    情報系の学部で学びながら、競技プログラミングに取り組んでいます。<br />
-				学びや制作の記録を、このページにまとめています。
+				学びや制作の記録をまとめています。
 			</p>
 			<a class="hero-link" href="#about">プロフィールを見る <span>↓</span></a>
 		</div>
 		<div class="portrait-wrap">
 			<div class="portrait-frame">
-				<img src="/images/profile.png" alt="temperature89のプロフィール写真" />
+				<img src="/images/profile.png" alt="Akira Fukuiのプロフィール写真" />
 			</div>
-			<span class="portrait-caption">PROFILE <span>—</span> TEMPERATURE89</span>
-			<div class="portrait-mark" aria-hidden="true">T<span>.</span></div>
+			<span class="portrait-caption">PROFILE <span>—</span> Akira Fukui</span>
+			<div class="portrait-mark" aria-hidden="true"><span></span></div>
 		</div>
 		<div class="hero-index" aria-hidden="true">01 / 06</div>
 	</section>
 
-	<section class="content-section about-section" id="about" aria-labelledby="about-title">
-		<div class="section-heading">
-			<p class="eyebrow">01 — ABOUT</p>
-			<h2 id="about-title">自己紹介<span class="accent">.</span></h2>
-		</div>
-		<div class="section-body about-body">
-			<p class="lead">
-				情報系の学部に通う大学生です。<br />
-				最近は競技プログラミングにハマっています。
-			</p>
-			<p class="muted">
-				プログラミングを通して考えること、学んだことを形にすることを楽しんでいます。
-			</p>
-		</div>
-	</section>
-
-	<section class="content-section" id="hobbies" aria-labelledby="hobbies-title">
-		<div class="section-heading">
-			<p class="eyebrow">02 — INTERESTS</p>
-			<h2 id="hobbies-title">趣味<span class="accent">.</span></h2>
-		</div>
-		<div class="section-body">
-			<div class="interest-card">
-				<span class="card-number">01</span>
-				<div>
-					<h3>競技プログラミング</h3>
-					<p class="muted">問題を解くたびに新しい発見があるところに惹かれています。</p>
-				</div>
-				<span class="card-arrow" aria-hidden="true">↗</span>
-			</div>
-			<p class="subtle-note">そのほかの趣味も、これから少しずつ追加していきます。</p>
-		</div>
-	</section>
-
 	<section class="content-section" id="works" aria-labelledby="works-title">
 		<div class="section-heading">
-			<p class="eyebrow">03 — SELECTED WORKS</p>
-			<h2 id="works-title">作ったもの<span class="accent">.</span></h2>
+			<p class="eyebrow">SELECTED WORKS</p>
+			<h2 id="works-title">作ったもの</h2>
 		</div>
 		<div class="section-body">
 			<article class="work-card">
@@ -83,8 +53,8 @@ import Layout from '../layouts/Layout.astro';
 
 	<section class="content-section" id="contests" aria-labelledby="contests-title">
 		<div class="section-heading">
-			<p class="eyebrow">04 — COMPETITIVE PROGRAMMING</p>
-			<h2 id="contests-title">競プロの成績<span class="accent">.</span></h2>
+			<p class="eyebrow">COMPETITIVE PROGRAMMING</p>
+			<h2 id="contests-title">競プロの成績</h2>
 		</div>
 		<div class="section-body">
 			<div class="empty-state">
@@ -100,8 +70,8 @@ import Layout from '../layouts/Layout.astro';
 
 	<section class="content-section" id="skills" aria-labelledby="skills-title">
 		<div class="section-heading">
-			<p class="eyebrow">05 — TOOLKIT</p>
-			<h2 id="skills-title">スキル<span class="accent">.</span></h2>
+			<p class="eyebrow">TOOLKIT</p>
+			<h2 id="skills-title">スキル</h2>
 		</div>
 		<div class="section-body">
 			<p class="muted">このサイトの制作に使用している技術です。</p>
@@ -115,7 +85,7 @@ import Layout from '../layouts/Layout.astro';
 
 	<section class="content-section accounts-section" id="accounts" aria-labelledby="accounts-title">
 		<div class="section-heading">
-			<p class="eyebrow">06 — FIND ME</p>
+			<p class="eyebrow">FIND ME</p>
 			<h2 id="accounts-title">外部アカウント<span class="accent">.</span></h2>
 		</div>
 		<div class="section-body">
