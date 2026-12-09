@@ -23,3 +23,9 @@ npm run build
 - `public/images/profile.png` — プロフィール画像
 
 作品の追加・編集は `src/pages/index.astro` の `featuredProjects` と `moreProjects` を変更してください。GitHubのリポジトリURLは各作品の `url`、画像は `public/images/projects/` に置いて `image` に `/images/projects/ファイル名.png` の形式で設定できます。画像の代替テキストは `imageAlt` に設定してください。最初の4件は2列で表示され、5件目以降は「もっと見る」から展開できます。
+
+競技プログラミングのレート履歴はAtCoderユーザー `temperature89` の公開履歴から取得し、現在・最高レートとグラフを表示します。データはサイトのビルド時に更新されます。
+
+スキルアイコンはDeviconを利用しています。SQLは汎用のデータベースアイコンを使用しています。
+
+ページは白を基調としたテーマで表示されます。フッターのテーマ切替ボタンで、従来の黒を基調としたテーマに切り替えられます。

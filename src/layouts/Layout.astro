@@ -2,9 +2,14 @@
 import '../styles/global.css';
 
 const { title, description = '情報系学部で学ぶ Akira Fukuiのポートフォリオ。' } = Astro.props;
+const sectionLinks = [
+	{ label: 'works', href: '#works' },
+	{ label: 'atcoder', href: '#contests' },
+	{ label: 'skills', href: '#skills' },
+];
 ---
 
-<html lang="ja">
+<html lang="ja" data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,6 +21,11 @@ const { title, description = '情報系学部で学ぶ Akira Fukuiのポート�
 			href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
 			rel="stylesheet"
 		/>
+		<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/devicon@latest/devicon.min.css"
+		/>
 	</head>
 	<body>
 		<header class="site-header">
@@ -23,12 +33,7 @@ const { title, description = '情報系学部で学ぶ Akira Fukuiのポート�
 				Akira Fukui<span> / PORTFOLIO</span>
 			</a>
 			<nav aria-label="ページ内ナビゲーション">
-				<a href="#about">自己紹介</a>
-				<a href="#hobbies">趣味</a>
-				<a href="#works">作ったもの</a>
-				<a href="#contests">競プロ</a>
-				<a href="#skills">スキル</a>
-				<a href="#accounts">アカウント</a>
+				{sectionLinks.map((section) => <a href={section.href}>{section.label}</a>)}
 			</nav>
 		</header>
 
@@ -36,9 +41,94 @@ const { title, description = '情報系学部で学ぶ Akira Fukuiのポート�
 			<slot />
 		</main>
 
-		<footer>
-			<a href="#top">Akira Fukui<span>↑</span></a>
-			<p>© {new Date().getFullYear()} Akira Fukui</p>
+		<footer class="site-footer">
+			<div class="footer-main">
+				<a class="brand footer-brand" href="#top">Akira Fukui<span> / PORTFOLIO</span></a>
+				<nav class="footer-nav" aria-label="フッターのページ内ナビゲーション">
+					{sectionLinks.map((section) => <a href={section.href}>{section.label}</a>)}
+				</nav>
+				<nav class="footer-social" aria-label="外部アカウント">
+					<a href="https://github.com/temperature89" target="_blank" rel="noopener noreferrer">
+						GitHub <span aria-hidden="true">↗</span>
+					</a>
+					<a href="https://qiita.com/temperature89" target="_blank" rel="noopener noreferrer">
+						Qiita <span aria-hidden="true">↗</span>
+					</a>
+					<a href="https://atcoder.jp/users/temperature89" target="_blank" rel="noopener noreferrer">
+						AtCoder <span aria-hidden="true">↗</span>
+					</a>
+				</nav>
+			</div>
+			<div class="footer-bottom">
+				<p>© {new Date().getFullYear()} Akira Fukui</p>
+				<div class="footer-actions">
+					<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+						<span id="theme-toggle-label">ハロー！そして…グッドバイ！</span>
+					</button>
+					<a href="#top">BACK TO TOP ↑</a>
+				</div>
+			</div>
 		</footer>
+		<script>
+			const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+
+			if (themeToggle) {
+				themeToggle.addEventListener('click', async () => {
+					if (themeToggle.disabled) return;
+
+					const isDark = document.documentElement.dataset.theme !== 'dark';
+					const applyTheme = () => {
+						document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+						themeToggle.setAttribute('aria-pressed', String(isDark));
+					};
+
+					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+						applyTheme();
+						return;
+					}
+
+					themeToggle.disabled = true;
+					const bounds = themeToggle.getBoundingClientRect();
+					const originX = bounds.left + bounds.width / 2;
+					const originY = bounds.top + bounds.height / 2;
+					const radius = Math.max(
+						Math.hypot(originX, originY),
+						Math.hypot(window.innerWidth - originX, originY),
+						Math.hypot(originX, window.innerHeight - originY),
+						Math.hypot(window.innerWidth - originX, window.innerHeight - originY),
+					);
+					const origin = `${originX}px ${originY}px`;
+					const curtain = document.createElement('div');
+					curtain.className = 'theme-transition-curtain';
+					curtain.setAttribute('aria-hidden', 'true');
+					curtain.style.setProperty('--iris-origin', origin);
+					document.body.append(curtain);
+
+					try {
+						await curtain.animate(
+							[
+								{ clipPath: `circle(0 at ${origin})` },
+								{ clipPath: `circle(${radius}px at ${origin})` },
+							],
+							{ duration: 480, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' },
+						).finished;
+
+						applyTheme();
+						await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+
+						await curtain.animate(
+							[
+								{ clipPath: `circle(${radius}px at ${origin})` },
+								{ clipPath: `circle(0 at ${origin})` },
+							],
+							{ duration: 480, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' },
+						).finished;
+					} finally {
+						curtain.remove();
+						themeToggle.disabled = false;
+					}
+				});
+			}
+		</script>
 	</body>
 </html>

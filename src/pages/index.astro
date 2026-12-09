@@ -1,6 +1,135 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+type AtCoderRatingEntry = {
+	IsRated: boolean;
+	Place: number;
+	OldRating: number;
+	NewRating: number;
+	Performance: number;
+	ContestScreenName: string;
+	ContestName: string;
+	StartTime: string;
+};
+
+function isAtCoderRatingEntry(value: unknown): value is AtCoderRatingEntry {
+	if (typeof value !== 'object' || value === null) return false;
+
+	return (
+		'IsRated' in value &&
+		typeof value.IsRated === 'boolean' &&
+		'Place' in value &&
+		typeof value.Place === 'number' &&
+		'OldRating' in value &&
+		typeof value.OldRating === 'number' &&
+		'NewRating' in value &&
+		typeof value.NewRating === 'number' &&
+		'Performance' in value &&
+		typeof value.Performance === 'number' &&
+		'ContestScreenName' in value &&
+		typeof value.ContestScreenName === 'string' &&
+		'ContestName' in value &&
+		typeof value.ContestName === 'string' &&
+		'StartTime' in value &&
+		typeof value.StartTime === 'string' &&
+		Number.isFinite(Date.parse(value.StartTime))
+	);
+}
+
+const ratingResponse = await fetch('https://atcoder.jp/users/temperature89/history/json');
+if (!ratingResponse.ok) {
+	throw new Error(`Failed to fetch AtCoder rating history: ${ratingResponse.status}`);
+}
+
+const ratingData: unknown = await ratingResponse.json();
+if (!Array.isArray(ratingData)) {
+	throw new Error('AtCoder returned an invalid rating history response.');
+}
+
+const ratingEntries = ratingData.filter(isAtCoderRatingEntry);
+if (ratingEntries.length !== ratingData.length) {
+	throw new Error('AtCoder returned an invalid rating history entry.');
+}
+
+const ratedContests = ratingEntries.filter((contest) => contest.IsRated);
+if (ratedContests.length === 0) {
+	throw new Error('No rated AtCoder contests were found for temperature89.');
+}
+
+const latestContest = ratedContests[ratedContests.length - 1];
+const firstContest = ratedContests[0];
+if (!latestContest || !firstContest) {
+	throw new Error('AtCoder rating history is missing contest records.');
+}
+
+const currentRating = latestContest.NewRating;
+const highestRating = Math.max(...ratedContests.map((contest) => contest.NewRating));
+const ratingLevel =
+	currentRating >= 2800 ? 'red' :
+	currentRating >= 2400 ? 'orange' :
+	currentRating >= 2000 ? 'yellow' :
+	currentRating >= 1600 ? 'blue' :
+	currentRating >= 1200 ? 'cyan' :
+	currentRating >= 800 ? 'green' :
+	currentRating >= 400 ? 'brown' : 'gray';
+
+const chartWidth = 800;
+const chartHeight = 320;
+const chartBounds = { left: 56, right: 24, top: 20, bottom: 46 };
+const chartPlotWidth = chartWidth - chartBounds.left - chartBounds.right;
+const chartPlotHeight = chartHeight - chartBounds.top - chartBounds.bottom;
+const ratingStep = currentRating < 1000 ? 200 : currentRating < 2500 ? 500 : 1000;
+const chartMaxRating = Math.ceil(highestRating / ratingStep) * ratingStep;
+const chartMinTime = Date.parse(firstContest.StartTime);
+const chartMaxTime = Date.parse(latestContest.StartTime);
+const chartTimeRange = chartMaxTime - chartMinTime || 1;
+const getChartX = (time: number) =>
+	chartBounds.left + ((time - chartMinTime) / chartTimeRange) * chartPlotWidth;
+const getChartY = (rating: number) =>
+	chartBounds.top + chartPlotHeight - (rating / chartMaxRating) * chartPlotHeight;
+const chartPoints = [
+	{ time: chartMinTime, rating: firstContest.OldRating },
+	...ratedContests.map((contest) => ({
+		time: Date.parse(contest.StartTime),
+		rating: contest.NewRating,
+	})),
+];
+const chartLine = chartPoints
+	.map((point) => `${getChartX(point.time).toFixed(1)},${getChartY(point.rating).toFixed(1)}`)
+	.join(' ');
+const chartTicks = Array.from(
+	{ length: chartMaxRating / ratingStep + 1 },
+	(_, index) => index * ratingStep,
+);
+const chartDateFormatter = new Intl.DateTimeFormat('ja-JP', {
+	year: 'numeric',
+	month: 'short',
+	timeZone: 'Asia/Tokyo',
+});
+const chartDateLabels = [
+	{ contest: firstContest, anchor: 'start' },
+	{ contest: ratedContests[Math.floor((ratedContests.length - 1) / 2)], anchor: 'middle' },
+	{ contest: latestContest, anchor: 'end' },
+].filter(
+	(label, index, labels) =>
+		labels.findIndex((candidate) => candidate.contest.StartTime === label.contest.StartTime) === index,
+);
+
+const skills = [
+	{ name: 'C++', icon: 'cplusplus-plain' },
+	{ name: 'Python', icon: 'python-plain' },
+	{ name: 'Java', icon: 'java-plain' },
+	{ name: 'Ruby', icon: 'ruby-plain' },
+	{ name: 'SQL', icon: null },
+	{ name: 'HTML', icon: 'html5-plain' },
+	{ name: 'CSS', icon: 'css3-plain' },
+	{ name: 'LaTeX', icon: 'latex-original' },
+	{ name: 'VS Code', icon: 'vscode-plain' },
+	{ name: 'Eclipse', icon: 'eclipse-plain' },
+	{ name: 'Git', icon: 'git-plain' },
+	{ name: 'GitHub', icon: 'github-original' },
+];
+
 const featuredProjects = [
 	{
 		category: 'WEB / 2026',
@@ -78,7 +207,6 @@ const moreProjects = [
 			<p class="hero-description">
 				学びや制作の記録をまとめています。
 			</p>
-			<a class="hero-link" href="#about">プロフィールを見る <span>↓</span></a>
 		</div>
 		<div class="portrait-wrap">
 			<div class="portrait-frame">
@@ -87,7 +215,6 @@ const moreProjects = [
 			<span class="portrait-caption">PROFILE <span>—</span> Akira Fukui</span>
 			<div class="portrait-mark" aria-hidden="true"><span></span></div>
 		</div>
-		<div class="hero-index" aria-hidden="true">01 / 06</div>
 	</section>
 
 	<section class="content-section" id="works" aria-labelledby="works-title">
@@ -178,43 +305,101 @@ const moreProjects = [
 			<h2 id="contests-title">競プロの成績</h2>
 		</div>
 		<div class="section-body">
-			<div class="empty-state">
-				<span class="empty-icon" aria-hidden="true">⌁</span>
-				<div>
-					<h3>記録を準備中</h3>
-					<p class="muted">レートや参加コンテストなど、これからの挑戦を記録していきます。</p>
+			<div class="rating-summary">
+				<div class="rating-card current-rating">
+					<span class="rating-label">CURRENT RATING</span>
+					<strong class={`rating-value rating-${ratingLevel}`}>{currentRating}</strong>
+					<span class={`rating-rank rating-${ratingLevel}`}>{ratingLevel}</span>
 				</div>
-				<span class="status-label">COMING SOON</span>
+				<div class="rating-card">
+					<span class="rating-label">PEAK RATING</span>
+					<strong class="rating-value">{highestRating}</strong>
+					<span class="rating-detail">最高レート</span>
+				</div>
+				<div class="rating-card">
+					<span class="rating-label">RATED CONTESTS</span>
+					<strong class="rating-value">{ratedContests.length}</strong>
+					<span class="rating-detail">参加コンテスト</span>
+				</div>
+			</div>
+			<div class="rating-chart-card">
+				<div class="rating-chart-heading">
+					<div>
+						<p class="eyebrow">ATCODER</p>
+						<h3>レート推移</h3>
+					</div>
+					<a href="https://atcoder.jp/users/temperature89" target="_blank" rel="noopener noreferrer">
+						プロフィール <span aria-hidden="true">↗</span>
+					</a>
+				</div>
+				<svg
+					class="rating-chart"
+					viewBox={`0 0 ${chartWidth} ${chartHeight}`}
+					role="img"
+					aria-labelledby="rating-chart-title rating-chart-description"
+				>
+					<title id="rating-chart-title">AtCoderレート推移</title>
+					<desc id="rating-chart-description">
+						{ratedContests.length}回のレート対象コンテストで、現在のレートは{currentRating}です。
+					</desc>
+					{chartTicks.map((tick) => {
+						const y = getChartY(tick);
+						return (
+							<g class="chart-gridline">
+								<line x1={chartBounds.left} y1={y} x2={chartWidth - chartBounds.right} y2={y} />
+								<text x={chartBounds.left - 12} y={y + 4} text-anchor="end">{tick}</text>
+							</g>
+						);
+					})}
+					<polyline class="chart-rating-line" points={chartLine} />
+					{ratedContests.map((contest) => (
+						<circle
+							class="chart-rating-point"
+							cx={getChartX(Date.parse(contest.StartTime))}
+							cy={getChartY(contest.NewRating)}
+							r="4"
+						>
+							<title>{contest.ContestName}: {contest.NewRating}</title>
+						</circle>
+					))}
+					{chartDateLabels.map(({ contest, anchor }) => {
+						const x = getChartX(Date.parse(contest.StartTime));
+						return (
+							<text class="chart-date-label" x={x} y={chartHeight - 12} text-anchor={anchor}>
+								{chartDateFormatter.format(new Date(contest.StartTime))}
+							</text>
+						);
+					})}
+				</svg>
 			</div>
 		</div>
 	</section>
 
 	<section class="content-section" id="skills" aria-labelledby="skills-title">
 		<div class="section-heading">
-			<p class="eyebrow">TOOLKIT</p>
+			<p class="eyebrow">SKILLS</p>
 			<h2 id="skills-title">スキル</h2>
 		</div>
 		<div class="section-body">
-			<p class="muted">このサイトの制作に使用している技術です。</p>
 			<div class="skill-grid">
-				<div class="skill-item"><span>01</span><strong>HTML</strong><small>MARKUP</small></div>
-				<div class="skill-item"><span>02</span><strong>CSS</strong><small>STYLING</small></div>
-				<div class="skill-item"><span>03</span><strong>Astro</strong><small>FRAMEWORK</small></div>
-			</div>
-		</div>
-	</section>
-
-	<section class="content-section accounts-section" id="accounts" aria-labelledby="accounts-title">
-		<div class="section-heading">
-			<p class="eyebrow">FIND ME</p>
-			<h2 id="accounts-title">外部アカウント<span class="accent">.</span></h2>
-		</div>
-		<div class="section-body">
-			<p class="muted">各サービスのアカウント情報は、準備ができ次第追加します。</p>
-			<div class="account-list">
-				<div><span>GitHub</span><small>LINK COMING SOON</small></div>
-				<div><span>AtCoder</span><small>LINK COMING SOON</small></div>
-				<div><span>X</span><small>LINK COMING SOON</small></div>
+				{skills.map((skill) => (
+					<div class="skill-item">
+						<span class="skill-icon-frame">
+							<span class="skill-icon" aria-hidden="true">
+							{skill.icon ? (
+								<i class={`devicon-${skill.icon}`}></i>
+							) : (
+								<svg viewBox="0 0 48 48" fill="none">
+									<path d="M7 12c0-3.3 7.6-6 17-6s17 2.7 17 6-7.6 6-17 6-17-2.7-17-6Z" />
+									<path d="M7 12v24c0 3.3 7.6 6 17 6s17-2.7 17-6V12" />
+									<path d="M7 24c0 3.3 7.6 6 17 6s17-2.7 17-6" />
+								</svg>
+							)}
+							</span>
+						</span>
+						<strong>{skill.name}</strong>
+					</div>
+				))}
 			</div>
 		</div>
 	</section>
