@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="temperature89 | Portfolio"
+	description="情報系学部で学ぶ temperature89 のプロフィール、制作物、競技プログラミング、スキルを紹介します。"
+>
+	<section class="hero" id="top" aria-labelledby="hero-title">
+		<div class="hero-copy">
+			<p class="eyebrow"><span></span> STUDENT / DEVELOPER</p>
+			<h1 id="hero-title">temperature89<span class="accent"></span></h1>
+			<p class="hero-description">
+			    情報系の学部で学びながら、競技プログラミングに取り組んでいます。<br />
+				学びや制作の記録を、このページにまとめています。
+			</p>
+			<a class="hero-link" href="#about">プロフィールを見る <span>↓</span></a>
+		</div>
+		<div class="portrait-wrap">
+			<div class="portrait-frame">
+				<img src="/images/profile.png" alt="temperature89のプロフィール写真" />
+			</div>
+			<span class="portrait-caption">PROFILE <span>—</span> TEMPERATURE89</span>
+			<div class="portrait-mark" aria-hidden="true">T<span>.</span></div>
+		</div>
+		<div class="hero-index" aria-hidden="true">01 / 06</div>
+	</section>
+
+	<section class="content-section about-section" id="about" aria-labelledby="about-title">
+		<div class="section-heading">
+			<p class="eyebrow">01 — ABOUT</p>
+			<h2 id="about-title">自己紹介<span class="accent">.</span></h2>
+		</div>
+		<div class="section-body about-body">
+			<p class="lead">
+				情報系の学部に通う大学生です。<br />
+				最近は競技プログラミングにハマっています。
+			</p>
+			<p class="muted">
+				プログラミングを通して考えること、学んだことを形にすることを楽しんでいます。
+			</p>
+		</div>
+	</section>
+
+	<section class="content-section" id="hobbies" aria-labelledby="hobbies-title">
+		<div class="section-heading">
+			<p class="eyebrow">02 — INTERESTS</p>
+			<h2 id="hobbies-title">趣味<span class="accent">.</span></h2>
+		</div>
+		<div class="section-body">
+			<div class="interest-card">
+				<span class="card-number">01</span>
+				<div>
+					<h3>競技プログラミング</h3>
+					<p class="muted">問題を解くたびに新しい発見があるところに惹かれています。</p>
+				</div>
+				<span class="card-arrow" aria-hidden="true">↗</span>
+			</div>
+			<p class="subtle-note">そのほかの趣味も、これから少しずつ追加していきます。</p>
+		</div>
+	</section>
+
+	<section class="content-section" id="works" aria-labelledby="works-title">
+		<div class="section-heading">
+			<p class="eyebrow">03 — SELECTED WORKS</p>
+			<h2 id="works-title">作ったもの<span class="accent">.</span></h2>
+		</div>
+		<div class="section-body">
+			<article class="work-card">
+				<div class="work-topline"><span>WEB / 2026</span><span>01</span></div>
+				<div class="work-content">
+					<div>
+						<h3>Personal Portfolio</h3>
+						<p class="muted">プロフィールや制作の記録をまとめるためのポートフォリオサイト。</p>
+					</div>
+					<span class="work-arrow" aria-hidden="true">↗</span>
+				</div>
+				<div class="tag-list"><span>Astro</span><span>HTML</span><span>CSS</span></div>
+			</article>
+			<p class="subtle-note">新しい制作物を公開したら、ここに追加します。</p>
+		</div>
+	</section>
+
+	<section class="content-section" id="contests" aria-labelledby="contests-title">
+		<div class="section-heading">
+			<p class="eyebrow">04 — COMPETITIVE PROGRAMMING</p>
+			<h2 id="contests-title">競プロの成績<span class="accent">.</span></h2>
+		</div>
+		<div class="section-body">
+			<div class="empty-state">
+				<span class="empty-icon" aria-hidden="true">⌁</span>
+				<div>
+					<h3>記録を準備中</h3>
+					<p class="muted">レートや参加コンテストなど、これからの挑戦を記録していきます。</p>
+				</div>
+				<span class="status-label">COMING SOON</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="content-section" id="skills" aria-labelledby="skills-title">
+		<div class="section-heading">
+			<p class="eyebrow">05 — TOOLKIT</p>
+			<h2 id="skills-title">スキル<span class="accent">.</span></h2>
+		</div>
+		<div class="section-body">
+			<p class="muted">このサイトの制作に使用している技術です。</p>
+			<div class="skill-grid">
+				<div class="skill-item"><span>01</span><strong>HTML</strong><small>MARKUP</small></div>
+				<div class="skill-item"><span>02</span><strong>CSS</strong><small>STYLING</small></div>
+				<div class="skill-item"><span>03</span><strong>Astro</strong><small>FRAMEWORK</small></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="content-section accounts-section" id="accounts" aria-labelledby="accounts-title">
+		<div class="section-heading">
+			<p class="eyebrow">06 — FIND ME</p>
+			<h2 id="accounts-title">外部アカウント<span class="accent">.</span></h2>
+		</div>
+		<div class="section-body">
+			<p class="muted">各サービスのアカウント情報は、準備ができ次第追加します。</p>
+			<div class="account-list">
+				<div><span>GitHub</span><small>LINK COMING SOON</small></div>
+				<div><span>AtCoder</span><small>LINK COMING SOON</small></div>
+				<div><span>X</span><small>LINK COMING SOON</small></div>
+			</div>
+		</div>
+	</section>
+</Layout>
