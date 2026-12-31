@@ -141,6 +141,16 @@ const featuredProjects = [
 		url: 'https://github.com/temperature89/homepage',
 	},
 	{
+		category: 'WEB / 2026',
+		name: 'Scoredesk',
+		description: 'pdf楽譜に特化したpdf編集webアプリです。',
+		image: 'images/works/scoredesk_icon.svg',
+		imageAlt: 'Scoredeskのロゴマーク',
+		tags: ['typescript', 'python'],
+		url: 'https://scoredesk.temperature89.workers.dev/',
+		linkLabel: 'サイトを見る',
+	},
+	{
 		category: 'CLI / 2026',
 		name: 'music-score-editor',
 		description: 'pdf楽譜に特化したpdf編集CLIです。',
@@ -249,7 +259,7 @@ const moreProjects = [
 							</div>
 							{project.url ? (
 								<a class="work-link" href={project.url} target="_blank" rel="noopener noreferrer">
-									GitHubで見る <span aria-hidden="true">↗</span>
+									{project.linkLabel ?? 'GitHubで見る'} <span aria-hidden="true">↗</span>
 								</a>
 							) : (
 								<span class="work-link is-placeholder">GitHub URLを設定</span>
